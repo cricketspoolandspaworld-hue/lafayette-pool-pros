@@ -11,7 +11,7 @@
 
   --ink-primary: #00223E;
   --ink-secondary: #2B4560;
-  --ink-muted: #4E6B85;
+  --ink-muted: #415D78;
 
   --brand-navy: #004F8C;
   --brand-navy-hover: #003966;
@@ -146,26 +146,28 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 38px;
-  padding: 7px 14px;
-  background-color: var(--brand-navy);
-  color: #FFFFFF;
+  min-height: 36px;
+  padding: 6px 12px;
+  background-color: var(--bg-white);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.86rem;
-  transition: background-color 150ms ease;
+  font-size: 0.85rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .header-cta-link:hover {
-  background-color: var(--brand-navy-hover);
+  background-color: var(--bg-tinted);
+  border-color: var(--brand-navy);
 }
 
 .header-cta-label {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  opacity: 0.9;
+  color: var(--brand-navy);
 }
 
 /* ==========================================================================
@@ -196,7 +198,7 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 62%;
 }
 
 .hero-scrim {
@@ -204,9 +206,9 @@ button:focus-visible {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(0, 34, 62, 0.88) 0%,
-    rgba(0, 34, 62, 0.72) 56%,
-    rgba(0, 34, 62, 0.48) 100%
+    rgba(0, 34, 62, 0.90) 0%,
+    rgba(0, 34, 62, 0.80) 48%,
+    rgba(0, 34, 62, 0.42) 100%
   );
 }
 
@@ -292,17 +294,28 @@ button:focus-visible {
   color: var(--ink-primary);
 }
 
-.hero-vcf-link {
-  margin-left: 4px;
-  font-size: 0.88rem;
+.hero-utility {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-utility-link {
+  font-size: 0.86rem;
   font-weight: 600;
   color: #E2EEF7;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.hero-vcf-link:hover {
+.hero-utility-link:hover {
   color: #FFFFFF;
+}
+
+.hero-utility-sep {
+  color: #9BBAD3;
+  font-weight: 600;
 }
 
 /* ==========================================================================
@@ -328,7 +341,7 @@ button:focus-visible {
 
 .info-kicker {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -340,13 +353,32 @@ button:focus-visible {
   font-size: 1.02rem;
   font-weight: 700;
   color: var(--ink-primary);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
-.info-col p {
-  font-size: 0.85rem;
-  line-height: 1.5;
+.info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.info-list li {
+  font-size: 0.83rem;
+  line-height: 1.4;
   color: var(--ink-secondary);
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.info-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-list strong {
+  color: var(--ink-primary);
+  font-weight: 700;
 }
 
 .hours-compact {
@@ -453,6 +485,10 @@ button:focus-visible {
 
   .header-address {
     display: inline;
+  }
+
+  .hero-utility {
+    margin-left: 6px;
   }
 
   .info-grid {
