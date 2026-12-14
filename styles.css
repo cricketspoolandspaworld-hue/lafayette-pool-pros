@@ -5,8 +5,8 @@
    ========================================================================== */
 
 :root {
-  --bg-white: #FFFFFF;
-  --bg-tinted: #F4F8FB;
+  --bg-surface: #F4F6F8;
+  --bg-surface-hover: #EAEFF4;
   --bg-navy: #00223E;
 
   --ink-primary: #00223E;
@@ -18,8 +18,8 @@
   --brand-orange: #D64B18;
   --brand-orange-hover: #B83E12;
 
-  --border-hairline: #DCE8F2;
-  --border-strong: #C5D9EA;
+  --border-hairline: #D5DFE8;
+  --border-strong: #BDCBD8;
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -39,13 +39,13 @@
 html {
   font-size: 16px;
   color: var(--ink-primary);
-  background-color: var(--bg-white);
+  background-color: var(--bg-surface);
 }
 
 body {
   font-family: var(--font-sans);
   color: var(--ink-primary);
-  background-color: var(--bg-white);
+  background-color: var(--bg-surface);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   min-height: 100dvh;
@@ -100,12 +100,18 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+.hero-section a:focus-visible,
+.site-footer a:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
 /* ==========================================================================
    Compact Header
    ========================================================================== */
 .site-header {
   flex: 0 0 auto;
-  background-color: var(--bg-white);
+  background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -146,9 +152,9 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 6px 12px;
-  background-color: var(--bg-white);
+  background-color: var(--bg-surface);
   color: var(--ink-primary);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
@@ -159,7 +165,7 @@ button:focus-visible {
 }
 
 .header-cta-link:hover {
-  background-color: var(--bg-tinted);
+  background-color: var(--bg-surface-hover);
   border-color: var(--brand-navy);
 }
 
@@ -239,6 +245,7 @@ button:focus-visible {
   letter-spacing: -0.02em;
   max-width: 19ch;
   margin-bottom: 12px;
+  text-wrap: balance;
 }
 
 .hero-lead {
@@ -247,6 +254,7 @@ button:focus-visible {
   color: #E6F0F8;
   max-width: 56ch;
   margin-bottom: 20px;
+  text-wrap: pretty;
 }
 
 .hero-actions {
@@ -305,6 +313,7 @@ button:focus-visible {
   font-size: 0.86rem;
   font-weight: 600;
   color: #E2EEF7;
+  padding: 6px 2px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -323,7 +332,7 @@ button:focus-visible {
    ========================================================================== */
 .info-band {
   flex: 0 0 auto;
-  background-color: var(--bg-white);
+  background-color: var(--bg-surface);
   border-top: 1px solid var(--border-strong);
   padding: 20px 0;
 }
@@ -450,7 +459,7 @@ button:focus-visible {
   z-index: 90;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background-color: var(--bg-white);
+  background-color: var(--bg-surface);
   border-top: 1px solid var(--border-strong);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -471,7 +480,7 @@ button:focus-visible {
 }
 
 .mobile-action-secondary {
-  background-color: var(--bg-white);
+  background-color: var(--bg-surface);
   color: var(--ink-primary);
 }
 
@@ -487,8 +496,16 @@ button:focus-visible {
     display: inline;
   }
 
+  .header-cta-link {
+    min-height: 36px;
+  }
+
   .hero-utility {
     margin-left: 6px;
+  }
+
+  .hero-utility-link {
+    padding: 0;
   }
 
   .info-grid {
@@ -536,8 +553,7 @@ button:focus-visible {
 @media (min-width: 1024px) and (min-height: 640px) {
   html,
   body {
-    height: 100dvh;
-    overflow: hidden;
+    min-height: 100dvh;
   }
 
   .viewport-main {
@@ -556,5 +572,13 @@ button:focus-visible {
 
   .info-band {
     padding: 18px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

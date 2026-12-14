@@ -6,10 +6,51 @@
   <meta name="theme-color" content="#004F8C" />
   <title>Lafayette Pool Pros | Cricket's Pool &amp; Spa World — Lafayette, LA</title>
   <meta name="description" content="Cricket's Pool and Spa World in Lafayette, LA (1100 Rue du Belier). Computerized water lab, OEM pool supplies, factory-authorized equipment repair, and routine pool maintenance. Text or call (337) 984-7626." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preload" as="image" href="assets/hero-pool.jpg" fetchpriority="high" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lafayette Pool Pros | Cricket's Pool &amp; Spa World" />
+  <meta property="og:description" content="60-second computerized water testing, stocked OEM parts, factory-authorized equipment repair, and weekly maintenance in Lafayette, LA. Text or call (337) 984-7626." />
+  <meta property="og:url" content="https://lafayette-pool-pros.vercel.app" />
+  <meta property="og:image" content="https://lafayette-pool-pros.vercel.app/assets/hero-pool.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Cricket's Pool and Spa World, Inc.",
+    "url": "https://lafayette-pool-pros.vercel.app",
+    "image": "https://lafayette-pool-pros.vercel.app/assets/hero-pool.jpg",
+    "telephone": "+1-337-984-7626",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1100 Rue du Belier",
+      "addressLocality": "Lafayette",
+      "addressRegion": "LA",
+      "postalCode": "70506",
+      "addressCountry": "US"
+    },
+    "areaServed": "Lafayette, LA",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "12:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "13:00",
+        "closes": "16:00"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -39,6 +80,8 @@
           src="assets/hero-pool.jpg"
           alt=""
           class="hero-img"
+          fetchpriority="high"
+          decoding="async"
         />
         <div class="hero-scrim"></div>
       </div>
@@ -156,6 +199,6 @@
     </a>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
